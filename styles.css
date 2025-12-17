@@ -1,0 +1,157 @@
+/* ===== Global Styles ===== */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    background-color: #f9f9f9;
+    color: #333;
+}
+
+header {
+    background-color: #2c3e50;
+    color: #fff;
+    padding: 20px 30px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.8rem;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 0;
+    margin-top: 10px;
+}
+
+nav ul li {
+    margin: 0 10px;
+}
+
+nav ul li a {
+    color: #ecf0f1;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav ul li a:hover {
+    text-decoration: underline;
+}
+
+/* ===== Section Styles ===== */
+section {
+    padding: 25px 30px;
+    margin: 20px auto;
+    border-radius: 8px;
+    max-width: 1000px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+/* Section Header Colors */
+#microservice-responsibilities { border-left: 6px solid #2980b9; background-color: #e8f4fc; }
+#docker-usage { border-left: 6px solid #8e44ad; background-color: #f4eafd; }
+#docker-lifecycle { border-left: 6px solid #16a085; background-color: #e8f8f5; }
+#jenkins-cicd { border-left: 6px solid #d35400; background-color: #fef5e7; }
+#k8s-pods { border-left: 6px solid #27ae60; background-color: #e8f8f5; }
+#k8s-services { border-left: 6px solid #c0392b; background-color: #fdecea; }
+#communication-flow { border-left: 6px solid #2980b9; background-color: #e8f4fc; }
+#scaling-fault-tolerance { border-left: 6px solid #8e44ad; background-color: #f4eafd; }
+#eureka-apigateway { border-left: 6px solid #16a085; background-color: #e8f8f5; }
+#end-to-end-flow { border-left: 6px solid #d35400; background-color: #fef5e7; }
+#docker-k8s-responsibilities { border-left: 6px solid #27ae60; background-color: #e8f8f5; }
+#key-concepts-summary { border-left: 6px solid #c0392b; background-color: #fdecea; }
+
+/* ===== Headings ===== */
+section h2 {
+    font-size: 1.5rem;
+    padding: 8px 12px;
+    border-radius: 4px;
+    margin-bottom: 15px;
+    color: #fff;
+}
+
+/* Different background colors for section headers */
+#microservice-responsibilities h2 { background-color: #2980b9; }
+#docker-usage h2 { background-color: #8e44ad; }
+#docker-lifecycle h2 { background-color: #16a085; }
+#jenkins-cicd h2 { background-color: #d35400; }
+#k8s-pods h2 { background-color: #27ae60; }
+#k8s-services h2 { background-color: #c0392b; }
+#communication-flow h2 { background-color: #2980b9; }
+#scaling-fault-tolerance h2 { background-color: #8e44ad; }
+#eureka-apigateway h2 { background-color: #16a085; }
+#end-to-end-flow h2 { background-color: #d35400; }
+#docker-k8s-responsibilities h2 { background-color: #27ae60; }
+#key-concepts-summary h2 { background-color: #c0392b; }
+
+/* ===== Tables ===== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+}
+
+table th, table td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+}
+
+table th {
+    background-color: #34495e;
+    color: #fff;
+}
+
+/* ===== Lists ===== */
+ul {
+    margin: 10px 0 15px 20px;
+}
+
+ul li {
+    margin-bottom: 8px;
+}
+
+/* ===== Preformatted / Flow Diagrams ===== */
+pre {
+    background-color: #ecf0f1;
+    padding: 15px;
+    border-radius: 6px;
+    overflow-x: auto;
+    font-family: "Courier New", Courier, monospace;
+}
+
+/* ===== Key Concept Boxes ===== */
+.key-concept {
+    background-color: #f1c40f;
+    color: #2c3e50;
+    padding: 10px 12px;
+    margin-top: 10px;
+    border-left: 5px solid #f39c12;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+/* ===== Footer ===== */
+footer {
+    background-color: #2c3e50;
+    color: #fff;
+    padding: 15px;
+    text-align: center;
+    margin-top: 30px;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+    nav ul {
+        flex-direction: column;
+    }
+
+    nav ul li {
+        margin: 5px 0;
+    }
+}

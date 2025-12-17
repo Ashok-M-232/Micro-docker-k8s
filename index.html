@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Microservices Conceptual Flow</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Deep-Dive Conceptual Flow — Student-Service & Student-Marks-Service</h1>
+        <nav>
+            <ul>
+                <li><a href="#microservice-responsibilities">1. Microservice Responsibilities</a></li>
+                <li><a href="#docker-usage">2. Why Docker Is Used</a></li>
+                <li><a href="#docker-lifecycle">3. Docker Image Lifecycle</a></li>
+                <li><a href="#jenkins-cicd">4. Jenkins CI/CD Pipeline</a></li>
+                <li><a href="#k8s-pods">5. Kubernetes Deployment & Pods</a></li>
+                <li><a href="#k8s-services">6. Kubernetes Services & DNS</a></li>
+                <li><a href="#communication-flow">7. Communication Flow</a></li>
+                <li><a href="#scaling-fault-tolerance">8. Scaling & Fault Tolerance</a></li>
+                <li><a href="#eureka-apigateway">9. Eureka & API Gateway</a></li>
+                <li><a href="#end-to-end-flow">10. End-to-End Flow</a></li>
+                <li><a href="#docker-k8s-responsibilities">11. Docker + Kubernetes Responsibilities</a></li>
+                <li><a href="#key-concepts-summary">12. Key Concepts Summary</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Section 1 -->
+    <section id="microservice-responsibilities">
+        <h2>1. Microservice Responsibilities</h2>
+        <h3>student-service</h3>
+        <ul>
+            <li>Stores student details:</li>
+            <table>
+                <tr><th>ID</th><th>Name</th></tr>
+                <tr><td>1</td><td>Ashok</td></tr>
+                <tr><td>2</td><td>Priya</td></tr>
+            </table>
+            <li>Independent database</li>
+            <li>Provides REST endpoints: GET /students/{id}</li>
+            <li>Deployed & scaled independently</li>
+        </ul>
+        <h3>student-marks-service</h3>
+        <ul>
+            <li>Stores marks only:</li>
+            <table>
+                <tr><th>student_id</th><th>sem1</th><th>sem2</th><th>sem3</th></tr>
+                <tr><td>1</td><td>80</td><td>75</td><td>90</td></tr>
+                <tr><td>2</td><td>85</td><td>82</td><td>88</td></tr>
+            </table>
+            <li>No names stored</li>
+            <li>REST endpoints: GET /marks/{id}</li>
+            <li>Communicates with student-service to fetch names</li>
+            <li>Deployed & scaled independently</li>
+        </ul>
+        <div class="key-concept">Key Concept: Separation of concerns. Each service handles a single domain.</div>
+    </section>
+
+    <!-- Section 2 -->
+    <section id="docker-usage">
+        <h2>2. Why Docker Is Used (Packaging and Portability)</h2>
+        <p><strong>Problem without Docker:</strong></p>
+        <ul>
+            <li>Applications behave differently in dev, test, and prod</li>
+            <li>Dependency mismatches break services</li>
+        </ul>
+        <p><strong>Docker solves this by:</strong></p>
+        <ul>
+            <li>Packaging app with dependencies (JDK, libraries)</li>
+            <li>Immutable and portable</li>
+            <li>Versioning (student-service:1.0, student-marks-service:1.0)</li>
+            <li>Isolated containers to avoid interference</li>
+        </ul>
+        <div class="key-concept">Note: Docker provides consistent execution, not networking or scaling.</div>
+    </section>
+
+    <!-- Section 3 -->
+    <section id="docker-lifecycle">
+        <h2>3. Docker Image Lifecycle</h2>
+        <ul>
+            <li>Write Dockerfile for student-service and student-marks-service</li>
+            <li>Build Docker images:
+                <pre>
+docker build -t student-service:1.0 .
+docker build -t student-marks-service:1.0 .
+                </pre>
+            </li>
+            <li>Push images to Docker Hub or private registry</li>
+            <li>Images are ready for Kubernetes deployment</li>
+        </ul>
+        <div class="key-concept">Docker packages microservices for reproducible deployments.</div>
+    </section>
+
+    <!-- Section 4 -->
+    <section id="jenkins-cicd">
+        <h2>4. Jenkins CI/CD Pipeline</h2>
+        <ul>
+            <li><strong>SCM:</strong> Pull code from GitHub/GitLab/Bitbucket</li>
+            <li><strong>Build:</strong> Build JAR using Maven/Gradle, run unit tests</li>
+            <li><strong>Docker Build:</strong> Build and tag Docker images</li>
+            <li><strong>Docker Push:</strong> Push images to registry</li>
+            <li><strong>Kubernetes Deploy:</strong> Apply Deployment YAML, perform rolling updates</li>
+            <li><strong>Post-Deployment Verification:</strong> Integration tests, health checks</li>
+        </ul>
+        <div class="key-concept">Jenkins ensures continuous integration and delivery of microservices.</div>
+    </section>
+
+    <!-- Section 5 -->
+    <section id="k8s-pods">
+        <h2>5. Kubernetes Deployment & Pods</h2>
+        <ul>
+            <li>Each microservice runs in its own Pod</li>
+            <li>student-service Pod contains student-service container</li>
+            <li>student-marks-service Pod contains student-marks-service container</li>
+            <li>Pods are ephemeral; IPs change on restart</li>
+        </ul>
+        <p>Deployments manage Pods for:</p>
+        <ul>
+            <li>Ensuring replicas</li>
+            <li>Rolling updates</li>
+            <li>Self-healing</li>
+        </ul>
+        <div class="key-concept">Pods are temporary; Deployments provide resiliency.</div>
+    </section>
+
+    <!-- Section 6 -->
+    <section id="k8s-services">
+        <h2>6. Kubernetes Services & DNS</h2>
+        <ul>
+            <li>Pods are ephemeral; hardcoding Pod IPs is unreliable</li>
+            <li>Services provide stable DNS names (virtual IPs)</li>
+            <li>student-service → http://student-service</li>
+            <li>student-marks-service → http://student-marks-service</li>
+            <li>Service handles load balancing and Pod discovery</li>
+        </ul>
+        <div class="key-concept">Services decouple communication from Pod IPs, making microservices resilient.</div>
+    </section>
+
+    <!-- Section 7 -->
+    <section id="communication-flow">
+        <h2>7. Communication Flow Between Microservices</h2>
+        <pre>
+Client requests: GET /marks/1 → student-marks-service
+student-marks-service extracts student_id=1
+Calls student-service: GET http://student-service:8091/students/1
+Kubernetes DNS resolves service → Service virtual IP
+Service selects healthy Pod
+student-service responds: {id:1, name:"Ashok"}
+student-marks-service combines marks: {id:1, name:"Ashok", sem1:80, sem2:75, sem3:90}
+Response returned to Client
+        </pre>
+        <div class="key-concept">Communication uses Service DNS, not Pod IPs.</div>
+    </section>
+
+    <!-- Section 8 -->
+    <section id="scaling-fault-tolerance">
+        <h2>8. Scaling & Fault Tolerance</h2>
+        <ul>
+            <li>student-service replicas = 3</li>
+            <li>student-marks-service replicas = 2</li>
+            <li>Load-balancing handled by Service</li>
+            <li>Scaling independent per microservice</li>
+            <li>Failed Pods automatically recreated by Deployment</li>
+        </ul>
+    </section>
+
+    <!-- Section 9 -->
+    <section id="eureka-apigateway">
+        <h2>9. Why Eureka & API Gateway Are Not Needed Internally</h2>
+        <ul>
+            <li>DNS + Services handle discovery & load balancing</li>
+            <li>Pods register automatically with Service</li>
+            <li>API Gateway used only for external traffic</li>
+            <li>Internal calls bypass API Gateway for efficiency</li>
+        </ul>
+    </section>
+
+    <!-- Section 10 -->
+    <section id="end-to-end-flow">
+        <h2>10. End-to-End Flow Diagram (Conceptual)</h2>
+        <pre>
+CLIENT
+   │
+   ▼
+GET /marks/1
+   │
+   ▼
+student-marks-service Pod
+   │
+   └── Calls student-service using DNS:
+       http://student-service:8091/students/1
+       └── student-service Pod returns {id:1, name:"Ashok"}
+   │
+   ▼
+student-marks-service combines:
+{id:1, name:"Ashok", sem1:80, sem2:75, sem3:90}
+   │
+   ▼
+Response returned to CLIENT
+        </pre>
+    </section>
+
+    <!-- Section 11 -->
+    <section id="docker-k8s-responsibilities">
+        <h2>11. Docker + Kubernetes Responsibilities</h2>
+        <table>
+            <tr><th>Component</th><th>Role</th></tr>
+            <tr><td>Docker</td><td>Package microservice with dependencies, versioning, portability</td></tr>
+            <tr><td>Pod</td><td>Ephemeral runtime container for microservice</td></tr>
+            <tr><td>Deployment</td><td>Ensures replicas, rolling updates, self-healing</td></tr>
+            <tr><td>Service</td><td>Stable DNS, load balancing, Pod discovery</td></tr>
+            <tr><td>DNS</td><td>Resolves service names to virtual IPs</td></tr>
+            <tr><td>API Gateway</td><td>Optional, only for external clients</td></tr>
+            <tr><td>Jenkins</td><td>Automates CI/CD pipeline: build, test, dockerize, deploy</td></tr>
+            <tr><td>Eureka</td><td>Not needed, Kubernetes handles discovery</td></tr>
+        </table>
+    </section>
+
+    <!-- Section 12 -->
+    <section id="key-concepts-summary">
+        <h2>12. Key Concepts Summary</h2>
+        <ul>
+            <li>One microservice = one container = one Pod</li>
+            <li>Pods are ephemeral; Services provide stable networking</li>
+            <li>Communication uses Service DNS names, not Pod IPs</li>
+            <li>Docker packages applications for consistent runtime</li>
+            <li>Kubernetes orchestrates containers: scaling, self-healing, discovery</li>
+            <li>Internal communication bypasses API Gateway</li>
+            <li>Jenkins automates CI/CD: build, test, deploy</li>
+            <li>Eureka is redundant in Kubernetes environments</li>
+            <li>ID is the shared key for service-to-service communication</li>
+        </ul>
+    </section>
+
+    <footer>
+        <p>Documentation generated for professional microservices architecture with CI/CD and Kubernetes best practices.</p>
+    </footer>
+</body>
+</html>
